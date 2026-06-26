@@ -1,0 +1,18 @@
+{
+  "name": "linkguard-ai-monorepo",
+  "version": "1.0.0",
+  "description": "LinkGuard AI Root Monorepo Manager",
+  "private": true,
+  "scripts": {
+    "build:extension": "cd extension && npm install && npm run build",
+    "lint:extension": "cd extension && npx eslint src --ext .ts",
+    "lint:backend": "cd backend && flake8 app && black --check app",
+    "test:backend": "cd backend && pytest app/tests",
+    "prepare": "husky install",
+    "lint": "npm run lint:extension && npm run lint:backend",
+    "test": "npm run test:backend"
+  },
+  "devDependencies": {
+    "husky": "^8.0.3"
+  }
+}

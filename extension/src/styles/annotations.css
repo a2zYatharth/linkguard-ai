@@ -1,0 +1,120 @@
+/* LinkGuard AI CSS Annotations */
+/* Using pseudo-elements to avoid heavy DOM injection and reflows */
+
+.linkguard-annotated {
+  position: relative !important;
+}
+
+/* Base icon styling */
+.linkguard-annotated::after {
+  content: '';
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-left: 6px;
+  vertical-align: middle;
+  border-radius: 50%;
+  background-size: 8px 8px;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  z-index: 9999;
+}
+
+/* SAFE: Subtle Green Check */
+.linkguard-safe::after {
+  background-color: #10B981; 
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>');
+}
+
+/* LOW RISK: Gray Info */
+.linkguard-low_risk::after {
+  background-color: #6B7280;
+}
+
+/* CHECKING: Blue Pulsing */
+.linkguard-checking::after {
+  background-color: #3B82F6;
+  animation: linkguard-pulse 1.5s infinite;
+}
+
+/* SUSPICIOUS: Yellow/Orange Warning */
+.linkguard-suspicious::after {
+  background-color: #F59E0B;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>');
+}
+
+/* MALICIOUS: Red Alert */
+.linkguard-malicious::after {
+  background-color: #EF4444;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>');
+}
+
+@keyframes linkguard-pulse {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  50% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0.7; }
+}
+
+/* Page Level Risk Banner */
+#linkguard-page-banner {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  padding: 16px 20px;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  z-index: 2147483647; /* Max z-index to stay on top */
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-left: 6px solid #6b7280;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+#linkguard-page-banner.suspicious {
+  border-left-color: #F59E0B;
+}
+
+#linkguard-page-banner.malicious {
+  border-left-color: #EF4444;
+}
+
+.linkguard-banner-icon {
+  font-size: 24px;
+}
+
+.linkguard-banner-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.linkguard-banner-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: #111827;
+  margin: 0 0 2px 0;
+}
+
+.linkguard-banner-desc {
+  font-size: 12px;
+  color: #4b5563;
+  margin: 0;
+}
+
+.linkguard-banner-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #9ca3af;
+  font-size: 18px;
+  margin-left: 8px;
+  padding: 4px;
+}
+
+.linkguard-banner-close:hover {
+  color: #4b5563;
+}

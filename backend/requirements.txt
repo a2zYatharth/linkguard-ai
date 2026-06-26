@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+httpx
+redis
+lightgbm
+pytest
+pytest-asyncio
+black
+flake8

@@ -1,0 +1,42 @@
+[
+  {
+    "url": "https://github.com",
+    "is_malicious": 0,
+    "category": "benign_alexa_top"
+  },
+  {
+    "url": "https://my-favorite-apple-recipes.com/pie",
+    "is_malicious": 0,
+    "category": "benign_brand_mention"
+  },
+  {
+    "url": "http://paypal.com.secure-login-update.xyz/",
+    "is_malicious": 1,
+    "category": "phishing_deceptive_subdomain"
+  },
+  {
+    "url": "https://www.paypa1.com/login",
+    "is_malicious": 1,
+    "category": "phishing_typosquatting"
+  },
+  {
+    "url": "http://192.168.1.100/admin.php",
+    "is_malicious": 1,
+    "category": "malware_ip_host"
+  },
+  {
+    "url": "https://secure-login-update.com/payment/kyc-verify?redirect=http://evil.com",
+    "is_malicious": 1,
+    "category": "social_engineering_with_open_redirect"
+  },
+  {
+    "url": "https://bit.ly/urgent-invoice-refund",
+    "is_malicious": 1,
+    "category": "shortener_social_engineering"
+  },
+  {
+    "url": "http://netflix.com.billing-support.xyz/auth",
+    "is_malicious": 1,
+    "category": "modern_phishing_combo"
+  }
+]

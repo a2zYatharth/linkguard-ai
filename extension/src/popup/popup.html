@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="header">
+    <h1>LinkGuard AI</h1>
+  </div>
+  
+  <div class="page-status" id="pageStatus">
+    <div class="label">Current Page Status</div>
+    <div class="verdict unknown" id="pageVerdictLabel">Scanning...</div>
+    <div class="message" id="pageMessage">Waiting for results</div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-box safe">
+      <div class="count" id="countSafe">0</div>
+      <div class="label">Safe</div>
+    </div>
+    <div class="stat-box checking">
+      <div class="count" id="countChecking">0</div>
+      <div class="label">Checking</div>
+    </div>
+    <div class="stat-box suspicious">
+      <div class="count" id="countSuspicious">0</div>
+      <div class="label">Suspicious</div>
+    </div>
+    <div class="stat-box malicious">
+      <div class="count" id="countMalicious">0</div>
+      <div class="label">Malicious</div>
+    </div>
+  </div>
+
+  <div class="flagged-section">
+    <div class="section-title">Flagged Links on Page</div>
+    <div class="flagged-list" id="flaggedList">
+      <div class="empty-state">No threats detected.</div>
+    </div>
+  </div>
+
+  <script type="module" src="../../dist/popup/popup.js"></script>
+</body>
+</html>
